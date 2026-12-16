@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Datum.Core/Datum.Core.csproj" />
+  <Project Path="Datum.UI/Datum.UI.csproj" />
+</Solution>
