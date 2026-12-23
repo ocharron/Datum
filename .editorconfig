@@ -7,6 +7,7 @@ insert_final_newline = true
 trim_trailing_whitespace = true
 indent_style = space
 indent_size = 4
+max_line_length = 120
 
 [*.{yml,yaml,json,xml,csproj,props,targets,slnx,axaml}]
 indent_size = 2
@@ -15,7 +16,6 @@ indent_size = 2
 trim_trailing_whitespace = false
 
 [*.cs]
-# File-scoped namespaces required across the codebase
 csharp_style_namespace_declarations = file_scoped:error
 
 # Formatting and style conventions
@@ -39,5 +39,4 @@ dotnet_naming_style.camel_case_with_underscore.required_prefix = _
 dotnet_naming_style.camel_case_with_underscore.capitalization = camel_case
 
 [tests/**/*.cs]
-# Allow descriptive underscore-separated test names for Datum's Guardrails view
 dotnet_diagnostic.CA1707.severity = none
