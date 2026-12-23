@@ -7,10 +7,8 @@ public sealed class CoreBaselineTests
     {
         var referencedAssemblies = typeof(DatumApplicationInfo).Assembly.GetReferencedAssemblies();
 
-        Assert.DoesNotContain(
-            referencedAssemblies,
-            assembly => assembly.Name is not null
-                && assembly.Name.StartsWith("Avalonia", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(referencedAssemblies, assembly =>
+            assembly.Name?.StartsWith("Avalonia", StringComparison.OrdinalIgnoreCase) == true);
     }
 
     [Fact(DisplayName = "DatumApplicationInfo exposes Datum as the application name")]

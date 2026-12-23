@@ -10,10 +10,7 @@ public sealed class MainWindowTests
     public void MainWindow_Opens_With_Datum_Title_And_ViewModel()
     {
         var viewModel = new MainViewModel();
-        var window = new MainWindow
-        {
-            DataContext = viewModel,
-        };
+        var window = new MainWindow { DataContext = viewModel };
 
         window.Show();
         try

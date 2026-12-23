@@ -9,6 +9,5 @@ namespace Datum.App.Tests;
 public static class TestAppBuilder
 {
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<Datum.App.App>()
-            .UseHeadless(new AvaloniaHeadlessPlatformOptions());
+        => AppBuilder.Configure<App>().UseHeadless(new AvaloniaHeadlessPlatformOptions());
 }
