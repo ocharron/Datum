@@ -1,6 +1,6 @@
 ﻿using Avalonia.Controls;
 
-namespace Datum.UI.Views;
+namespace Datum.App.Views;
 
 public partial class MainWindow : Window
 {

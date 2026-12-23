@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Datum.UI.ViewModels;
+namespace Datum.App.ViewModels;
 
 public abstract class ViewModelBase : ObservableObject
 {

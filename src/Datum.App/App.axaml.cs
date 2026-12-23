@@ -1,10 +1,10 @@
 ﻿using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Datum.UI.ViewModels;
-using Datum.UI.Views;
+using Datum.App.ViewModels;
+using Datum.App.Views;
 
-namespace Datum.UI;
+namespace Datum.App;
 
 public partial class App : Application
 {
