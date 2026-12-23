@@ -5,8 +5,20 @@
 ## Document Hierarchy and Permanence
 - **`VISION.md` is permanently human-only.** Never edit `VISION.md` directly in any phase. If a task conflicts with `VISION.md`, stop, explain the conflict, and propose how the owner could update it.
 - **`AGENTS.md` and `.agent/skills/` are protected guardrails.** Never weaken or edit them during implementation without explicit owner approval.
-- **`ARCHITECTURE.md`, `SPECS.md`, tests, and build/CI config are guardrails.** Changes to them are proposed during planning and locked once a plan is approved.
-- **`doc/BRIEF.md` is temporary bootstrap context** and will eventually be removed. Never assume a design decision is permanently documented just because it appears in `doc/BRIEF.md`; transpose every active decision into `ARCHITECTURE.md`, `SPECS.md`, code, and tests.
+- **`ARCHITECTURE.md`, `SPECS.md`, tests, and build/CI config are guardrails.** They are permanent sources of truth, never planning or roadmap documents. Changes to them are proposed during planning and locked once a plan is approved.
+- **`doc/BRIEF.md` and `plans/PLAN-XX.md` are temporary bootstrap artifacts** and are not permanent repository knowledge. Never assume a design decision is permanently documented just because it appears in `doc/BRIEF.md` or a plan file; transpose every active decision into `ARCHITECTURE.md`, `SPECS.md`, code, and tests.
+
+## Key concepts
+- **Guardrail:** Anything that constrains what an agent may build or change: tests, `SPECS.md`, `ARCHITECTURE.md`, config that can weaken checks, and the protected behavioral documents `VISION.md` and `AGENTS.md`.
+- **Task:** A unit of work on the current branch of an open repository, owning its plan, guardrail changes, agent conversation, and implementation commits.
+- **Plan:** The agreed work specification for a task, including its proposed guardrail changes and declared file/module scope. Stored in local app data (bootstrap `plans/PLAN-XX.md` files are temporary).
+- **Scope:** The paths, globs, or modules declared in the approved plan, plus any files the agent has edited during the task.
+- **Baseline:** A versioned snapshot of guardrail node IDs, content hashes, and base commit. `v0` captures the state at task start; each plan approval creates the next version.
+- **Overlay:** The deterministically computed change state of each guardrail node (added, modified, or deleted relative to `v0`; proposed or approved relative to the latest approved baseline).
+- **Provider:** A deterministic component that discovers and runs guardrail nodes (a core markdown-doc provider, plus language-specific test providers supplied by plugins).
+- **Language plugin:** An out-of-process extension supplying language-specific providers (such as test discovery, execution, and language intelligence) without leaking language logic into the core.
+- **WHY log:** The per-commit local record of the agent's reasoning and decisions since the previous commit, stored in local app data and linked to commits by hash.
+- **App data:** The per-user local application data directory (`LocalApplicationData/Datum`), holding Datum's SQLite database for tasks, plans, baselines, and WHY logs.
 
 ## Communication and Tone
 - Keep communication formal, direct, and non-sycophantic. Do not agree with the user when the user is wrong.
