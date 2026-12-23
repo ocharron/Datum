@@ -1,5 +1,3 @@
-﻿/Datum.Core/bin
-/Datum.Core/obj
-/Datum.UI/bin
-/Datum.UI/obj
+﻿**/bin/
+**/obj/
 /.vs
