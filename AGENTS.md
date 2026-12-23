@@ -18,14 +18,15 @@
 - Never approve a plan automatically or bypass plan approval and guardrail locking.
 - Always ask the owner before installing packages, SDKs, or external tools, or before running database migrations.
 - Never deploy or touch production environments.
+- Never push to a remote repository (`git push`). All pushes are performed exclusively by the owner.
 - Never weaken, skip, disable, or delete an approved test, analyzer, or build rule to make a build pass.
 
 ## Bootstrap Development Workflow
 Until Datum manages its own tasks, follow Datum's loop manually:
-1. **Plan first:** No code or config edits before a `plans/PLAN-XX.md` file is drafted (using `.agent/skills/write-plan/SKILL.md`) and explicitly approved by the owner.
+1. **Plan first:** No code or config edits before a `plans/PLAN-XX.md` file is drafted (using `.agent/skills/write-plan/SKILL.md`) and explicitly approved by the owner. After creating or revising a plan file (including after open questions are answered), stop and wait for explicit owner approval of the final plan text before implementing anything.
 2. **Guardrails first:** Every plan lists all guardrails to add, modify, or delete (tests, specs, architecture, config) with IDs before implementation steps.
 3. **Respect the lock:** Once a plan is approved, implement against the approved guardrails without modifying them. If an approved guardrail turns out to be wrong, incomplete, or missing, stop immediately and report it to the owner.
-4. **Small commits with WHY:** Work on one branch in small, logical commits with short imperative subjects. Include a concise paragraph explaining the WHY in the commit body for non-obvious decisions. Stage only the files belonging to the commit—never blindly stage untracked or unrelated human files.
+4. **Small, single-concern local commits with WHY:** Work on one branch in small, local commits where each commit covers strictly one logical concern (never bundle unrelated changes such as docs + skills or CODEOWNERS + CI). Use short imperative subjects and include a concise paragraph explaining the WHY in the commit body for non-obvious decisions. Stage only the files belonging to the commit—never blindly stage untracked or unrelated human files, and never push to a remote.
 
 ## Technical and Coding Standards
 - **Runtime and SDK:** Stay strictly on .NET LTS (`net10.0`, SDK pinned via `global.json`).
