@@ -6,13 +6,9 @@ description: >-
   Markdig guardrail parser and linter.
 ---
 
-# Write Specs (Bootstrap Draft)
+# Write Specs
 
 Author deterministic, scannable specification guardrails in `SPECS.md` files.
-
-> Note: This is the bootstrap draft skill. In `PLAN-01`, the exact ID syntax and
-> structural rules become an executable specification with a linter, and this
-> skill will be updated and moved into Datum's built-in skills (Decision K1).
 
 ## Rules
 1. Start from [specs-template.md](./resources/specs-template.md).
@@ -20,7 +16,7 @@ Author deterministic, scannable specification guardrails in `SPECS.md` files.
 3. Express every requirement as a single atomic bullet item (one verifiable rule per bullet). Do not combine unrelated requirements in one bullet.
 4. Keep every bullet scannable as a one-liner, using normative keywords (`MUST`, `MUST NOT`, `SHOULD`, `MAY`) where helpful.
 5. Write requirements so each can be checked deterministically by automated tests, static checks, or clear mechanical inspection—never subjective LLM judgement.
-6. Assign a stable explicit ID prefix to each requirement once `PLAN-01` finalizes the ID syntax; until then, use a consistent module-prefixed ID (for example `[MOD-001]`) and never reuse or silently renumber IDs.
+6. Assign a stable, unique module-prefixed ID to each requirement (for example `[MOD-001]`), and never reuse or silently renumber IDs.
 7. Never duplicate content from `VISION.md` or `ARCHITECTURE.md`; reference them if needed and keep module specs focused on verifiable behavior and contracts.
 
 ## Verification
