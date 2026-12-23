@@ -29,7 +29,7 @@ Until Datum manages its own tasks, follow Datum's loop manually:
 
 ## Technical and Coding Standards
 - **Runtime and SDK:** Stay strictly on .NET LTS (`net10.0`, SDK pinned via `global.json`).
-- **Build strictness:** `Nullable=enable`, `TreatWarningsAsErrors=true`, `EnforceCodeStyleInBuild=true`, `AnalysisLevel=latest-recommended`, Central Package Management (`Directory.Packages.props`), and `.editorconfig` (file-scoped namespaces required).
+- **Build strictness:** `Nullable=enable`, `TreatWarningsAsErrors=true`, `EnforceCodeStyleInBuild=true`, `AnalysisLevel=latest-recommended`, Central Package Management (`Directory.Packages.props`), and `.editorconfig` (file-scoped namespaces required, max line length 120 characters; avoid unnecessary line breaks).
 - **Layering:** Core libraries (`Datum.Core` and future core libraries) must never reference Avalonia or UI types, and must remain strictly language-agnostic (no C#-specific logic in core). Only `Datum.App` references Avalonia.
 - **Contracts:** All provider and plugin contracts use plain JSON-serializable DTOs from day one.
 - **Testing:** Standardize on xUnit v3 (`3.x`) running on `Microsoft.Testing.Platform` (`global.json`), with `Avalonia.Headless.XUnit` for UI tests. Give every test a clear `DisplayName` and descriptive method name so Datum's deterministic Guardrails view reads cleanly on its own repository.
